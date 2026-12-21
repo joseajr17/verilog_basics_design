@@ -1,0 +1,81 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_00000251214ecdd0 .scope module, "tb" "tb" 2 3;
+ .timescale -9 -12;
+v00000251215818a0_0 .var "a", 0 0;
+v0000025121582200_0 .var "b", 0 0;
+v00000251215827a0_0 .net "out_and", 0 0, L_00000251214eaf80;  1 drivers
+v0000025121581f80_0 .net "out_nand", 0 0, L_00000251214eb950;  1 drivers
+v0000025121581940_0 .net "out_nor", 0 0, L_0000025121582d80;  1 drivers
+v00000251215819e0_0 .net "out_not", 0 0, L_0000025121503780;  1 drivers
+v00000251215822a0_0 .net "out_or", 0 0, L_0000025121503580;  1 drivers
+v00000251215823e0_0 .net "out_xnor", 0 0, L_0000025121582bc0;  1 drivers
+v0000025121582660_0 .net "out_xor", 0 0, L_0000025121582fb0;  1 drivers
+S_00000251214ecf60 .scope module, "dut" "logic_gates" 2 9, 3 2 0, S_00000251214ecdd0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "out_and";
+    .port_info 3 /OUTPUT 1 "out_or";
+    .port_info 4 /OUTPUT 1 "out_not";
+    .port_info 5 /OUTPUT 1 "out_nand";
+    .port_info 6 /OUTPUT 1 "out_nor";
+    .port_info 7 /OUTPUT 1 "out_xor";
+    .port_info 8 /OUTPUT 1 "out_xnor";
+L_00000251214eaf80 .functor AND 1, v00000251215818a0_0, v0000025121582200_0, C4<1>, C4<1>;
+L_0000025121503580 .functor OR 1, v00000251215818a0_0, v0000025121582200_0, C4<0>, C4<0>;
+L_0000025121503780 .functor NOT 1, v0000025121582200_0, C4<0>, C4<0>, C4<0>;
+L_00000251214eb950 .functor NAND 1, v00000251215818a0_0, v0000025121582200_0, C4<1>, C4<1>;
+L_0000025121582d80 .functor NOR 1, v00000251215818a0_0, v0000025121582200_0, C4<0>, C4<0>;
+L_0000025121582fb0 .functor XOR 1, v00000251215818a0_0, v0000025121582200_0, C4<0>, C4<0>;
+L_0000025121582bc0 .functor XNOR 1, v00000251215818a0_0, v0000025121582200_0, C4<0>, C4<0>;
+v00000251214ed0f0_0 .net "a", 0 0, v00000251215818a0_0;  1 drivers
+v00000251215030e0_0 .net "b", 0 0, v0000025121582200_0;  1 drivers
+v00000251214ed190_0 .net "out_and", 0 0, L_00000251214eaf80;  alias, 1 drivers
+v00000251214eb6d0_0 .net "out_nand", 0 0, L_00000251214eb950;  alias, 1 drivers
+v00000251214eb770_0 .net "out_nor", 0 0, L_0000025121582d80;  alias, 1 drivers
+v00000251214eb810_0 .net "out_not", 0 0, L_0000025121503780;  alias, 1 drivers
+v00000251214eb8b0_0 .net "out_or", 0 0, L_0000025121503580;  alias, 1 drivers
+v0000025121582700_0 .net "out_xnor", 0 0, L_0000025121582bc0;  alias, 1 drivers
+v0000025121582340_0 .net "out_xor", 0 0, L_0000025121582fb0;  alias, 1 drivers
+    .scope S_00000251214ecdd0;
+T_0 ;
+    %vpi_call 2 16 "$display", "Start tests..." {0 0 0};
+    %vpi_call 2 17 "$dumpfile", "dump.vcd" {0 0 0};
+    %vpi_call 2 18 "$dumpvars", 32'sb00000000000000000000000000000000 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000251215818a0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000025121582200_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000251215818a0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000025121582200_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000251215818a0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000025121582200_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000251215818a0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000025121582200_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 28 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    ".\tb.v";
+    ".\logic_gates.v";
