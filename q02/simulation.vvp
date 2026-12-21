@@ -1,0 +1,87 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_0000026189805830 .scope module, "tb" "tb" 2 3;
+ .timescale -9 -12;
+v0000026189813ae0_0 .var "a", 0 0;
+v0000026189813a40_0 .var "b", 0 0;
+v0000026189813b80_0 .net "out_and", 0 0, L_00000261897e3340;  1 drivers
+v0000026189813cc0_0 .net "out_nand", 0 0, L_0000026189814960;  1 drivers
+v00000261898144e0_0 .net "out_nor", 0 0, L_0000026189814730;  1 drivers
+v0000026189813e00_0 .net "out_not", 0 0, L_00000261897e3780;  1 drivers
+v0000026189813ea0_0 .net "out_or", 0 0, L_00000261897e3580;  1 drivers
+v00000261898141c0_0 .net "out_xnor", 0 0, L_0000026189814d50;  1 drivers
+v0000026189813fe0_0 .net "out_xor", 0 0, L_00000261898147a0;  1 drivers
+S_000002618991ce80 .scope module, "dut" "data_model_gates" 2 9, 3 2 0, S_0000026189805830;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "out_and";
+    .port_info 3 /OUTPUT 1 "out_or";
+    .port_info 4 /OUTPUT 1 "out_not";
+    .port_info 5 /OUTPUT 1 "out_nand";
+    .port_info 6 /OUTPUT 1 "out_nor";
+    .port_info 7 /OUTPUT 1 "out_xor";
+    .port_info 8 /OUTPUT 1 "out_xnor";
+L_00000261897e3340 .functor AND 1, v0000026189813ae0_0, v0000026189813a40_0, C4<1>, C4<1>;
+L_00000261897e3580 .functor OR 1, v0000026189813ae0_0, v0000026189813a40_0, C4<0>, C4<0>;
+L_00000261897e3780 .functor NOT 1, v0000026189813a40_0, C4<0>, C4<0>, C4<0>;
+L_000002618991d1f0 .functor AND 1, v0000026189813ae0_0, v0000026189813a40_0, C4<1>, C4<1>;
+L_0000026189814960 .functor NOT 1, L_000002618991d1f0, C4<0>, C4<0>, C4<0>;
+L_0000026189814c70 .functor OR 1, v0000026189813ae0_0, v0000026189813a40_0, C4<0>, C4<0>;
+L_0000026189814730 .functor NOT 1, L_0000026189814c70, C4<0>, C4<0>, C4<0>;
+L_00000261898147a0 .functor XOR 1, v0000026189813ae0_0, v0000026189813a40_0, C4<0>, C4<0>;
+L_0000026189814ce0 .functor XOR 1, v0000026189813ae0_0, v0000026189813a40_0, C4<0>, C4<0>;
+L_0000026189814d50 .functor NOT 1, L_0000026189814ce0, C4<0>, C4<0>, C4<0>;
+v000002618991d010_0 .net *"_ivl_10", 0 0, L_0000026189814c70;  1 drivers
+v00000261897e30e0_0 .net *"_ivl_16", 0 0, L_0000026189814ce0;  1 drivers
+v000002618991d0b0_0 .net *"_ivl_6", 0 0, L_000002618991d1f0;  1 drivers
+v000002618991d150_0 .net "a", 0 0, v0000026189813ae0_0;  1 drivers
+v00000261898139a0_0 .net "b", 0 0, v0000026189813a40_0;  1 drivers
+v00000261898143a0_0 .net "out_and", 0 0, L_00000261897e3340;  alias, 1 drivers
+v0000026189814120_0 .net "out_nand", 0 0, L_0000026189814960;  alias, 1 drivers
+v0000026189813900_0 .net "out_nor", 0 0, L_0000026189814730;  alias, 1 drivers
+v0000026189814300_0 .net "out_not", 0 0, L_00000261897e3780;  alias, 1 drivers
+v0000026189814080_0 .net "out_or", 0 0, L_00000261897e3580;  alias, 1 drivers
+v0000026189813d60_0 .net "out_xnor", 0 0, L_0000026189814d50;  alias, 1 drivers
+v0000026189813c20_0 .net "out_xor", 0 0, L_00000261898147a0;  alias, 1 drivers
+    .scope S_0000026189805830;
+T_0 ;
+    %vpi_call 2 17 "$display", "Start tests..." {0 0 0};
+    %vpi_call 2 18 "$dumpfile", "dump.vcd" {0 0 0};
+    %vpi_call 2 19 "$dumpvars", 32'sb00000000000000000000000000000000 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000026189813ae0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000026189813a40_0, 0, 1;
+    %delay 5000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000026189813ae0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000026189813a40_0, 0, 1;
+    %delay 5000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000026189813ae0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000026189813a40_0, 0, 1;
+    %delay 5000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000026189813ae0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000026189813a40_0, 0, 1;
+    %delay 5000, 0;
+    %vpi_call 2 29 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    ".\tb.v";
+    ".\data_model_gates.v";
