@@ -1,0 +1,63 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_00000184e6d75d60 .scope module, "tb" "tb" 2 3;
+ .timescale -9 -12;
+v00000184e6e3bbe0_0 .var "a", 0 0;
+v00000184e6e3bc80_0 .var "b", 0 0;
+v00000184e6e3bd20_0 .net "b_out", 0 0, L_00000184e6d43580;  1 drivers
+v00000184e6d744f0_0 .net "d", 0 0, L_00000184e6e388d0;  1 drivers
+S_00000184e6d75ef0 .scope module, "dut" "half_subtractor" 2 9, 3 1 0, S_00000184e6d75d60;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "d";
+    .port_info 3 /OUTPUT 1 "b_out";
+L_00000184e6e388d0 .functor XOR 1, v00000184e6e3bbe0_0, v00000184e6e3bc80_0, C4<0>, C4<0>;
+L_00000184e6d43340 .functor NOT 1, v00000184e6e3bbe0_0, C4<0>, C4<0>, C4<0>;
+L_00000184e6d43580 .functor AND 1, L_00000184e6d43340, v00000184e6e3bc80_0, C4<1>, C4<1>;
+v00000184e6e3a030_0 .net *"_ivl_2", 0 0, L_00000184e6d43340;  1 drivers
+v00000184e6d430e0_0 .net "a", 0 0, v00000184e6e3bbe0_0;  1 drivers
+v00000184e6e38830_0 .net "b", 0 0, v00000184e6e3bc80_0;  1 drivers
+v00000184e6d76080_0 .net "b_out", 0 0, L_00000184e6d43580;  alias, 1 drivers
+v00000184e6d76120_0 .net "d", 0 0, L_00000184e6e388d0;  alias, 1 drivers
+    .scope S_00000184e6d75d60;
+T_0 ;
+    %vpi_call 2 15 "$display", "Start tests..." {0 0 0};
+    %vpi_call 2 16 "$dumpfile", "dump.vcd" {0 0 0};
+    %vpi_call 2 17 "$dumpvars", 32'sb00000000000000000000000000000000 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000184e6e3bbe0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000184e6e3bc80_0, 0, 1;
+    %delay 5000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000184e6e3bbe0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000184e6e3bc80_0, 0, 1;
+    %delay 5000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000184e6e3bbe0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000184e6e3bc80_0, 0, 1;
+    %delay 5000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000184e6e3bbe0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000184e6e3bc80_0, 0, 1;
+    %delay 5000, 0;
+    %vpi_call 2 27 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    ".\tb.v";
+    ".\half-subtractor.v";
